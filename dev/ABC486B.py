@@ -13,8 +13,21 @@ def main():
     S = im.input()
     N = im.intInput()
     H,W = im.listIntInput(2)
-    A = im.listIntInput(N)
     """
+    N = im.intInput()
+    M = im.intInput()
+    A:list = im.listIntInput(N)
+    QUERIES = []
+    for i in range(M):
+        X,Y = im.listIntInput(2)
+        QUERIES.append((X,Y))
+    for x,y in QUERIES:
+        for i in range(N):
+            if (A[i]==x):
+                A[i] = y
+                break
+    A.sort()
+    print(*A)
 
 
     ...

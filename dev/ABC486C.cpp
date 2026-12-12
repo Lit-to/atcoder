@@ -60,10 +60,31 @@ std::vector<T> input(int64_t n)
 void solve()
 {
     // 入力スニペ
-    // const auto N = input<ll>();
-    // const auto S = input<std::string>();
     // const auto A = input<ll>(N);
     //
+    const auto N = input<ll>();
+    const auto K = input<ll>();
+    auto S = input<char>(N);
+    ll count = 0;
+    for (ll i = 0; i < N; ++i)
+    {
+        auto pos = i;
+        if (S[pos] != 'o')
+        {
+            continue;
+        }
+        while (pos < N)
+        {
+            if (S[pos] != 'o')
+            {
+                break;
+            }
+            S[pos] = '.';
+            pos += K;
+        }
+        ++count;
+    }
+    cout << count << endl;
 }
 
 /**
