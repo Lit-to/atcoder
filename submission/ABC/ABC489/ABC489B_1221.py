@@ -1,4 +1,4 @@
-# ABC489D
+# ABC489B
 # template
 
 def main():
@@ -12,10 +12,15 @@ def main():
 
     S = im.input()
     N = im.intInput()
-    H,W = im.listIntInput(2)
     A = im.listIntInput(N)
     """
 
+    N,M = im.listIntInput(2)
+    AB = set()
+    for i in range(M):
+        a,b = im.listIntInput(2)
+        AB.add(tuple(sorted([a,b])))
+    print(len(AB))
 
     ...
 
