@@ -11,12 +11,20 @@ def main():
     入力受け取り例
 
     S = im.input()
-    N = im.intInput()
     H,W = im.listIntInput(2)
-    A = im.listIntInput(N)
     """
-
-
+    N = im.intInput()
+    A = im.listIntInput(N)
+    A+=A
+    B = im.listIntInput(N)
+    B+=B
+    result = 0
+    for i in range(N):
+        c = 0
+        for j in range(N):
+            c+=(A[i+j] == B[j])
+        result = max(c,result)
+    print(result)
     ...
 
     # 処理スペース

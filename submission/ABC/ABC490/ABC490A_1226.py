@@ -1,4 +1,4 @@
-# ABC490E
+# ABC490A
 # template
 
 def main():
@@ -12,9 +12,10 @@ def main():
 
     S = im.input()
     N = im.intInput()
-    H,W = im.listIntInput(2)
     A = im.listIntInput(N)
     """
+    A,B,X,Y = im.listIntInput(4)
+    print(A*X+B*Y)
 
 
     ...
