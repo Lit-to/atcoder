@@ -1,4 +1,4 @@
-// ABC491A
+// ABC491C
 // template
 #include <iostream>
 #include <cstdint>
@@ -53,6 +53,46 @@ std::vector<T> input(int64_t n)
 }
 // 自作ライブラリここから
 
+void print(std::vector<char> &values)
+{
+    ll n = values.size();
+    for (ll i = 0; i < n; ++i)
+    {
+        cout << values[i] << "";
+    }
+    cout << "\n";
+}
+
+std::string toB(std::vector<char> &values, ll m)
+{
+    ll n = values.size();
+    ll sum = 0;
+    for (ll i = 0; i < n; ++i)
+    {
+        sum = sum * 10 + (values[i] - '0');
+    }
+    std::string res = "";
+    do
+    {
+        ll num = sum % m;
+        res = static_cast<char>(num + '0') + res;
+        sum /= m;
+    } while (sum);
+    return res;
+}
+bool isValid(std::string &value, std::vector<ll> count)
+{
+    for (ll i = 0; i < value.size(); ++i)
+    {
+        if (count[value[i] - '0'] <= 0)
+        {
+            return false;
+        }
+        --count[value[i] - '0'];
+    }
+    return true;
+}
+
 // 自作ライブラリここまで
 /**
  * 1ケースぶんの処理実行
@@ -60,10 +100,35 @@ std::vector<T> input(int64_t n)
 void solve()
 {
     // 入力スニペ
-    // const auto N = input<ll>();
-    // const auto S = input<std::string>();
-    // const auto A = input<ll>(N);
-    //
+    const auto S = input<std::string>();
+    const auto B = input<ll>();
+    const ll N = S.size();
+    std::vector<char> s;
+    std::vector<ll> count(10);
+    for (ll i = 0; i < N; ++i)
+    {
+        s.push_back(S[i]);
+        ++count[S[i] - '0'];
+    }
+    ll n = s.size();
+    std::sort(all(s));
+    do
+    {
+        if (s[0] == '0')
+        {
+            continue;
+        }
+        auto result = toB(s, B);
+        if (result[0] == '0')
+        {
+            continue;
+        }
+        if (isValid(result, count))
+        {
+            print(s);
+        }
+    } while (std::next_permutation(all(s)));
+    cout << endl;
 }
 
 /**

@@ -1,4 +1,4 @@
-# ABC491E
+# ABC491B
 # template
 
 def main():
@@ -11,10 +11,20 @@ def main():
     入力受け取り例
 
     S = im.input()
-    N = im.intInput()
     H,W = im.listIntInput(2)
-    A = im.listIntInput(N)
     """
+    N = im.intInput()
+    A:list = im.listIntInput(N)
+    a = []
+    for i in range(N):
+        if (A.count(A[i])!=1):
+            continue
+        a.append(A[i])
+    a.sort()
+    if (len(a)==0):
+        print(-1)
+    else:
+        print(A.index(a[-1])+1)
 
 
     ...

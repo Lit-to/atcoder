@@ -1,4 +1,4 @@
-# ABC491B
+# ABC491A
 # template
 
 def main():
@@ -15,6 +15,16 @@ def main():
     H,W = im.listIntInput(2)
     A = im.listIntInput(N)
     """
+    S1 = im.input()
+    V1 = im.intInput()
+    S2 = im.input()
+    V2 = im.intInput()
+    if (V1==V2):
+        print("DRAW")
+    elif (V1<V2):
+        print(S2)
+    else:
+        print(S1)
 
 
     ...
